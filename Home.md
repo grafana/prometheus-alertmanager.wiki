@@ -20,4 +20,9 @@ Let's go ahead and guide you step by step:
 ## Active Feature Branches
 - `feature/errors-in-notifications` with https://github.com/grafana/prometheus-alertmanager/pull/31
 
+# Adding a new feature
 
+When introducing a new feature that has not been upstreamed yet, please make sure to:
+
+1. You must introduce the whole feature via a single commit. You can spread the introduction of your feature across multiple commits if you'd like but please make sure that when merging the feature to `main` you introduce just a single commit. This enables a clean cherry-pick workflow later on.
+2. You must document the feature on the "active feature branches" section to let the next person know what kind of changes they should add when they update the fork next.
