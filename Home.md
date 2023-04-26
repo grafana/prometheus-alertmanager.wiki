@@ -1,4 +1,4 @@
-# Home
+# Welcome
 
 This is our fork of the Alertmanager. Its purpose is to help us move forward with both the Grafana and Alertmanager development by testing out features we might need with a higher degree of urgency than upstream (prometheus/alertmanager).
 
