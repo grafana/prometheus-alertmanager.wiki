@@ -10,7 +10,9 @@ When upgrading, we prefer to bring the `main` branch up to date and then re-add 
 
 Let's go ahead and guide you step by step:
 
-1. Before you begin, create a copy of the main branch as backup by executing `$ git checkout main` and then `$ git checkout -b main-backup`.
+1. Make sure your local copy of the main branch is up to date.
+1. Create a local copy of the main branch as backup by executing `$ git checkout main` and then `$ git checkout -b main-backup`.
+1. Create a branch for the current main branch by executing `git checkout -b main-$(git rev-parse HEAD | head -c 7)` and push it. This is required for Go modules, so older versions of Grafana can still be built.
 1. In https://github.com/grafana/prometheus-alertmanager, click the ["Sync fork"](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) and make sure you discard all commits. These commits should match 1:1 the number of features we have not upstreamed yet and should still be on their dedicated feature branches. Refer to the list of feature branches to get an understanding of what feature branches you'll need to re-introduce.
 1. Now that `main` is in sync with upstream, we want to introduce our changes 1 by 1.
 1. For each feature branch, re-create a pull request by cherry-picking the commit of the change into a new branch. Make sure to resolve conflicts as much as possible.
